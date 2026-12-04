@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconhawk"
+version = "0.1.0"
+description = "Interactive OSINT & DNS reconnaissance tool for authorized testing."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "0xKroveth" }]
+keywords = ["security", "osint", "recon", "dns", "whois", "subdomains", "pentesting"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Environment :: Console",
+]
+dependencies = ["rich>=12.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+reconhawk = "reconhawk.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["reconhawk*"]
